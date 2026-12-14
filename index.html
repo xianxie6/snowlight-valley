@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>雪夜环游 · 连续滑雪</title>
+<meta name="description" content="从冰湖起滑，在雪山和极光之间，绕过十一棵发光的圣诞树。">
+<meta property="og:image" content="https://xianxie6.github.io/snowlight-valley/film/ice.jpg">
+<meta name="theme-color" content="#24364b"><link rel="icon" href="data:,"><link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<div id="loading">正在进入雪谷…</div>
+<div id="hud">
+ <header><div class="brand"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.35"><path d="M22 0V44M0 22H44M7 7L37 37M7 37L37 7M22 5L26 18L39 22L26 26L22 39L18 26L5 22L18 18Z"/></svg>
+ <div><span id="label">雪夜环游</span><small id="edition">雪夜环游　 /　01</small></div></div>
+ <div class="tools">
+ <a id="filmLink" href="./film/">看短片</a>
+ <button id="focusTree" hidden title="看树或回正 F">看树</button>
+ <button id="sound" title="环境声 M" aria-label="环境声"><svg viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z"/><path id="waves" d="M16 9l6 6m0-6-6 6"/></svg></button>
+ <button id="camera" aria-label="切换机位" title="切换机位 C"><svg viewBox="0 0 24 24"><path d="M3 7H7L9 4H15L17 7H21V19H3Z"/><circle cx="12" cy="13" r="3.7"/></svg></button>
+ <button id="reset" aria-label="回到山顶" title="回到山顶 R"><svg viewBox="0 0 24 24"><path d="M4 5V11H10M4.3 10A8 8 0 1 1 5.5 17"/></svg></button>
+ <button id="help" aria-label="操作说明" title="操作说明">?</button>
+ </div></header>
+ <div id="race" hidden><span id="score"></span><strong id="target"></strong><span id="result"></span></div>
+ <div id="toast" aria-live="polite"></div>
+ <div id="end" hidden>已抵达树心大厅</div>
+ <div id="heightbar" hidden><span id="progress"></span></div>
+ <footer>
+  <div class="speed"><span id="speed">0</span> km/h<div id="where">山脊</div></div>
+  <div class="center"><div class="run"><button id="go">开始滑行</button><button id="auto">自动游览</button><button hidden id="reverse">下楼</button><button id="mode" hidden>卸板步行</button></div>
+  <p id="hint">A D 转向　·　S 刹车　·　拖动环视</p></div>
+  <div class="dist"><span id="distance">182</span> m<div id="unit">距树洞</div></div>
+ </footer>
+ <div class="mobile"><div id="pad"><b></b></div><button id="brake">刹车</button></div>
+</div>
+<dialog><button id="close" aria-label="关闭">×</button><h2>雪谷漫游</h2>
+<div id="instructions"><p>滑雪时轻按 W 出发，沿雪道自动顺坡下滑。按 A / D 横移换刃，按住 S 或空格刹车。自动游览可带你走进树洞。</p>
+<p>在桥头停下后按 E 卸板，用 WASD 自由步行，拖动环视。沿原路走回桥外可以重新穿板。</p>
+<p>大厅右侧有楼梯。按 E 自动登上树冠，或走向楼梯后按 W 上行、S 下行。观景台可以自由漫步，按 E 原路下楼。</p>
+<p>触屏用左侧摇杆移动，右侧按住制动。拖动画面环视。</p>
+<p>C 切换视角　M 环境声　H 隐藏界面<br>R 返回山顶　双击画面恢复界面</p></div><button id="difficulty" hidden></button><button id="resume">回到雪谷</button></dialog>
+<script type="module" src="/src/main.js"></script>
+</body></html>

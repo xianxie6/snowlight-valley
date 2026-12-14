@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.DS_Store
+.playwright-cli/
+output/
+*.mp4
+*.mov
+*.zip
+/*.png
+/09 frames/
+/*.html
+!/index.html
+/*.md
+!/README.md
+/*.txt
+/scripts/comparison.mjs
