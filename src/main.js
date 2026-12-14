@@ -55,7 +55,7 @@ async function init(){
    url.searchParams.set('mode',sightseeing?'race':'ski')
    location.assign(url)
   }
-  $('instructions').innerHTML='<p>飞行赏景会自动从雪地起飞，沿树身螺旋上升，再绕回雪地。巨杉绕三圈后穿进树洞，其他树各绕两圈。持续按住前进即可，松手停在当前角度。按 S 或空格可以更慢地看。A / D 可在进场前调整走线。</p><p>挑战模式每圈 42 道旗门，计时只算滑行时间。避开红白挡板，碰撞或撞雪堤会失衡并罚 3 秒，漏门罚 2 秒。按 A / D 或左右方向键穿过两杆之间，漏门会掉速并中断连过。金色旗门是跳坡，以 40 km/h 以上通过即可腾空。冰面要提前收方向，遇到横风要反向修正。</p><p>长按屏幕下方的前进按钮，或按住 W / ↑ 滑雪，松开停在原地。A / D 转向，滑行时按 Shift 加速，S 或空格减速。手机左侧摇杆上推也能前进。</p><p>停下后拖动画面环视，滚轮或双指缩放。点「看树」或按 F 对准本段的圣诞树，再点一次回正。按住前进，会自动转回雪道。</p><p>C 切换视角，M 开关环境声，H 隐藏界面，双击恢复，R 回起点。</p><p><a href="?mode=explore">单独游览森林巨杉 · 进入树洞和栈道 ↗</a></p>'
+  $('instructions').innerHTML='<p>飞行赏景会自动从雪地起飞，沿树身螺旋上升，再绕回雪地。冰湖绕一圈，半圈时从跟拍转为俯瞰。巨杉绕三圈后穿进树洞，其余各绕两圈。持续按住前进即可，松手停在当前角度。按 S 或空格可以更慢地看。A / D 可在进场前调整走线。</p><p>挑战模式每圈 42 道旗门，计时只算滑行时间。避开红白挡板，碰撞或撞雪堤会失衡并罚 3 秒，漏门罚 2 秒。按 A / D 或左右方向键穿过两杆之间，漏门会掉速并中断连过。金色旗门是跳坡，以 40 km/h 以上通过即可腾空。冰面要提前收方向，遇到横风要反向修正。</p><p>长按屏幕下方的前进按钮，或按住 W / ↑ 滑雪，松开停在原地。A / D 转向，滑行时按 Shift 加速，S 或空格减速。手机左侧摇杆上推也能前进。</p><p>停下后拖动画面环视，滚轮或双指缩放。点「看树」或按 F 对准本段的圣诞树，再点一次回正。按住前进，会自动转回雪道。</p><p>C 切换视角，M 开关环境声，H 隐藏界面，双击恢复，R 回起点。</p><p><a href="?mode=explore">单独游览森林巨杉 · 进入树洞和栈道 ↗</a></p>'
   $('brake').textContent='减速'
  }else{
   document.title='雪夜环游 · 森林巨杉'
@@ -190,7 +190,7 @@ async function init(){
    $('hint').textContent=race?(s.running?'A / D 转向　·　S 减速　·　Shift 加速　·　松手停下':'按住 W / ↑ 前进　·　A / D 穿旗门　·　松开环视　·　F 看树'):(s.running?nodes[i][1]:'按住 W / ↑ 前进　·　松开停下　·　拖动环视　·　滚轮缩放')
    if(sightseeing){
     const route=tours[i],turn=Math.min(route.turns,1+Math.floor(s.revolution*route.turns))
-    const stage=s.meters<route.from?'腾空入弯':Math.abs(s.revolution-route.apex)<.05?(i===8?'冰湖俯瞰':i===7?'冰穹悬星':'树冠巡游'):s.revolution<route.apex?'螺旋上升':'回旋下降'
+    const stage=s.meters<route.from?'腾空入弯':i===8?(s.revolution<.5?'环湖滑行':'冰湖俯瞰'):Math.abs(s.revolution-route.apex)<.05?(i===7?'冰穹悬星':'树冠巡游'):s.revolution<route.apex?'螺旋上升':'回旋下降'
     $('edition').textContent=(s.circling?stage:'雪夜环游')+'　'+String(slot+1).padStart(2,'0')+' / '+nodes.length
     $('distance').textContent=s.circling?s.air.toFixed(1):Math.ceil(s.meters<route.launch?route.launch-s.meters:route.length-s.meters+tours[next].launch)
     $('distance').nextSibling.textContent=' m'

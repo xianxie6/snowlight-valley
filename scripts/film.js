@@ -51,7 +51,7 @@ function frame(shot,k){
  s.meters=c.atFraction(f)+(c.passage?out*(c.r+12)/2:0)
  routePose(s)
  const clock=2.25+start+t
- ride(s,0,still,clock,renderer.domElement.height)
+ ride(s,0,i===8?{...still,focusMix:1}:still,clock,renderer.domElement.height)
  const foot=V(s.x,surface(s.x,s.z)+s.air,s.z)
  const a=c.start+c.direction*2*PI*f
  const radial=b=>V(sin(b),0,cos(b))

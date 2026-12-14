@@ -18,7 +18,7 @@ export const circuits=[
 ].map(([x,z,r,top,width,seconds,passage],i)=>{
  const direction=passage||x<=0?1:-1
  const start=passage?-.49:direction*Math.PI/2
- const turns=i===0?3:2
+ const turns=i===8?1:i===0?3:2
  const summit=[68.5,36,40,40,35,40,37,23,21,42,55][i]
  const apex=i===0?.64:.54
  return {x,z,r,top,width,seconds:turns*seconds,passage,direction,start,i,turns,summit,apex}

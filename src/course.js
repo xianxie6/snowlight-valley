@@ -102,7 +102,9 @@ export function base(d){
  if(!sightseeing)return slopeHeight(d)
  const {i,u}=locate(d)
  const center=d-u
- const flat=i===8?57:i===10?46:circuits[i].r+3
+ // The lake centre is uphill of the section marker. Start the downhill
+ // runout just beyond its far bank to avoid dropping over a sharp lip.
+ const flat=i===8?circuits[i].r+2-(u<0?-1:1)*circuits[i].z:i===10?46:circuits[i].r+3
  const k=ease((abs(u)-flat)/((u<0?110:69)-flat))
  return slopeHeight(center)*(1-k)+slopeHeight(d)*k
 }

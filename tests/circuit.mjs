@@ -71,8 +71,30 @@ assert.equal(nodes[opening.section][0],expected[0])
 console.log('Scenic order and reset OK',expected.join(' → '))
 assert.equal(seen.size,22)
 for(const c of tours)assert.ok(Math.abs(durations[c.i]-c.seconds)<.55)
+assert.equal(tours[8].turns,1)
+assert.equal(tours[8].seconds,25)
 for(const aspect of [1.78,.46]){
  cam.aspect=aspect
+ resetTour(s)
+ const lake=tours[8]
+ let previousView
+ for(let m=s.meters;m<lake.length;m+=.1){
+  s.meters=m;routePose(s)
+  sightline(s,0,gaze)
+  cam.updateMatrixWorld()
+  const eye=cam.position
+  const foot=V(s.x,surface(s.x,s.z)+s.air,s.z)
+  const screen=foot.clone().project(cam)
+  assert.ok(eye.y-surface(eye.x,eye.z)>1,'Camera clears snow')
+  assert.ok(Math.max(Math.abs(screen.x),Math.abs(screen.y))<.9,'Lake skier in frame')
+  if(m<lake.launch){
+   const behind=(s.x-eye.x)*Math.sin(s.yaw)+(eye.z-s.z)*Math.cos(s.yaw)
+   assert.ok(behind>9&&eye.y-foot.y<10,'Start from behind the skier')
+  }
+  if(s.revolution<.36)assert.ok(eye.y-foot.y<10,'Low follow before the reveal')
+  if(previousView)assert.ok(previousView.angleTo(cam.quaternion)<.025,'No camera snap')
+  previousView=cam.quaternion.clone()
+ }
  for(const c of tours){
   resetTour(s);s.section=c.i
   let angle=0,previous,eyeAngle=0,previousEye
@@ -105,7 +127,8 @@ for(const aspect of [1.78,.46]){
    if(c.i===0&&s.air>64)assert.ok(radius<14)
    const top=V(c.x,base(d)+c.top,-d+c.z).project(cam)
    const feet=V(s.x,surface(s.x,s.z)+s.air,s.z).project(cam)
-   if(c.i===8){
+   if(c.i===8&&j>=steps/2){
+    assert.ok(cam.getWorldDirection(V()).y<-.9999,'Look straight down from half a lap')
     const lakeZ=-d+c.z
     const star=V(0,base(d)-1.18,lakeZ-30.55).project(cam)
     const trunk=V(0,base(d)-5.6,lakeZ+28).project(cam)
@@ -116,7 +139,7 @@ for(const aspect of [1.78,.46]){
      assert.ok(Math.max(Math.abs(bank.x),Math.abs(bank.y))<.94,'Lake fits in frame')
     }
    }
-   if(j===0||s.air<.2)assert.ok(Math.abs(top.y)<.84&&Math.abs(top.x)<.85,'Crown '+c.i)
+   if(c.i!==8&&(j===0||s.air<.2))assert.ok(Math.abs(top.y)<.84&&Math.abs(top.x)<.85,'Crown '+c.i)
    if(Math.abs(s.revolution-c.apex)<.002){
     assert.ok(Math.abs(s.air-c.summit)<.05)
     const crest=V(c.x,base(d)+(c.i===8?0:c.summit),-d+c.z).project(cam)
@@ -125,7 +148,7 @@ for(const aspect of [1.78,.46]){
    assert.ok(Math.abs(feet.y)<.9&&Math.abs(feet.x)<.91,'Skis '+c.i)
   }
   assert.ok(Math.abs(angle-c.direction*c.turns*2*Math.PI)<1e-6)
-  assert.ok(Math.abs(eyeAngle-angle)<1e-6)
+  if(c.i!==8)assert.ok(Math.abs(eyeAngle-angle)<1e-6)
   if(c.passage){
    for(let m=c.to;m<c.length;m+=.15){
     s.meters=m;routePose(s)
@@ -134,7 +157,7 @@ for(const aspect of [1.78,.46]){
   }
  }
 }
-console.log('11 spiral flights, summit, landing, portals, two laps, midair pause and framing at 16:9 and portrait OK')
+console.log('11 flights, one lake circle, overhead from halfway, landings, portals, pause and framing at 16:9 and portrait OK')
 
 // The skier can pause above the lake while the bulbs keep travelling.
 // The shader and the lights on the foliage must share the same clock.

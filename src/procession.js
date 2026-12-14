@@ -38,9 +38,11 @@ function section(config){
  const first=point(0,mark),last=point(0,mark-span)
  const bend=[8,-10,13,-12,11,-8,14,-8,-16,-9,11][i]
  const mid=point(bend,87)
+ // Approach the lake outside the bank lights before joining the tangent.
+ const approach=point(bend,i===8?69:61)
  const enter=t=>t<.4?
   cubic(first,point(0,113),point(bend,103),mid,t/.4):
-  cubic(mid,point(bend,61),handle(passage?-25:-32),joint,(t-.4)/.6)
+  cubic(mid,approach,handle(passage?-25:i===8?-39:-32),joint,(t-.4)/.6)
  const leave=t=>passage?
   (t<.4?cubic(joint,handle(r*.37),point(0,17),point(0,10),t/.4):
    cubic(point(0,10),point(0,-21),point(0,-49),last,(t-.4)/.6)):

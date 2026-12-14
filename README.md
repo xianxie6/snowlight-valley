@@ -37,6 +37,6 @@ npm run build -- --base=./
 
 ## 制作
 
-基于 Three.js 和 Vite。场景使用实例化树枝、粒子灯光、分层冰面和雪道曲线。互动版会在各站绕行多圈，短片使用独立的单圈航线。拍摄页在 scripts/film.html，镜头时间表在 scripts/film.js。
+基于 Three.js 和 Vite。场景使用实例化树枝、粒子灯光、分层冰面和雪道曲线。互动版从滑雪者身后出发，绕冰湖一圈，半圈时升至顶视角。森林巨杉绕三圈，其余各绕两圈，短片使用独立的单圈航线。拍摄页在 scripts/film.html，镜头时间表在 scripts/film.js。
 
 部分环境贴图来自 Poly Haven 的 [Snow 02](https://polyhaven.com/a/snow_02)、[Rock Face 03](https://polyhaven.com/a/rock_face_03) 和 [Wood Planks Dirt](https://polyhaven.com/a/wood_planks_dirt)。
